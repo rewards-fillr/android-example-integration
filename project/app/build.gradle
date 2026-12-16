@@ -12,25 +12,15 @@ android {
         multiDexEnabled true
     }
 
-    signingConfigs {
-        release {
-            storeFile rootProject.file('keystore/test_keystore')
-            keyAlias 'fillr'
-        }
-    }
-
-
+    // signingConfigs left to the implementer: debug builds use the default debug key; sign release builds with your own.
     buildTypes {
         debug {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-            signingConfig signingConfigs.release
-
         }
         release {
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-            signingConfig signingConfigs.release
         }
     }
 
